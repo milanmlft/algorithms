@@ -34,3 +34,22 @@ class Graph:
                     heappush(pq, (new_dist, neighbour))
 
         return distances
+
+    def shortest_path(self, source: str, target: str) -> list:
+        predecessors = {node: None for node in self.graph}
+        distances = self.shortest_distances(source)
+
+        for node, distance in distances.items():
+            for neighbour, weight in self.graph[node].items():
+                if distances[neighbour] == distance + weight:
+                    predecessors[neighbour] = node
+
+        path = []
+        current_node = target
+
+        while current_node:
+            path.append(current_node)
+            current_node = predecessors[current_node]
+
+        path.reverse()
+        return path

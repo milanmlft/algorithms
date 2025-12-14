@@ -36,3 +36,9 @@ def test_shortest_distance(the_graph: Graph):
     assert from_B["F"] == 9.1
     assert from_B["C"] == 5.6
     assert from_B["B"] == 0
+
+
+def test_shortest_path(the_graph: Graph):
+    assert the_graph.shortest_path("B", "F") == ["B", "E", "C", "F"]
+    assert the_graph.shortest_path("B", "B") == ["B"]
+    assert the_graph.shortest_path("A", "G") == ["A", "C", "F", "G"]
